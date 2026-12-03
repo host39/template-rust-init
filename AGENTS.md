@@ -70,11 +70,11 @@ After bumping `@biomejs/biome` in the catalog, run `pnpm biome migrate --write` 
 | Kind | Location |
 | --- | --- |
 | Rules | `.ai/rules/*.md`, loaded by path through `.claude/rules/*.md` and `.cursor/rules/*.mdc` wrappers |
-| Skills | `.claude/skills/`: `/add-domain`, `/architecture`, `/api-response-patterns`, `/bruno-tests`, `/dotted-error-messages`, `/undraw-illustrations` |
+| Skills | `.claude/skills/`: `/add-domain`, `/architecture`, `/api-response-patterns`, `/bruno-tests`, `/dotted-error-messages`, `/undraw-illustrations`, `/agent-workflows`, `/feature-conductor` |
 | Hooks | `.ai/hooks/deny-migration-edits.py`, wired in `.claude/settings.json` and `.cursor/hooks.json` |
 | Permissions | `.claude/settings.json`: checks pre-allowed; infrastructure and database commands ask first |
 
-Use skills when adding domains, API routes, Bruno tests, or reviewing layer boundaries. Dotted keys are for logs and infrastructure errors only; client-facing `DomainError` messages stay human-readable.
+Use skills when adding domains, API routes, Bruno tests, or reviewing layer boundaries. Use `/agent-workflows` whenever you plan or run multiple agents, reviews, or CI jobs: it holds the owner's standing limits (2 agents at a time, risk-based reviews, model tiers, smallest CI runners). Use `/feature-conductor` whenever you plan or build a feature that spans several files or steps: the main session conducts, keeps the plan, interfaces, and high-risk code, and routes every other task to the cheapest model tier that holds the quality bar (Rust compile and lint fix loops go to Haiku). Dotted keys are for logs and infrastructure errors only; client-facing `DomainError` messages stay human-readable.
 
 ## Project Rules
 
@@ -90,3 +90,4 @@ Use skills when adding domains, API routes, Bruno tests, or reviewing layer boun
 | `document-titles` | `RustInit \| <Action>` via `PageTitle` |
 | `shared-css-styles` | Shared Tailwind classes in `main.css`, not TS exports |
 | `parallel-db-reads` | Parallel SELECTs outside transactions, bounded by the pool |
+| `model-routing` | Free fixes first, then the Rust compile and lint loop goes to a small model |

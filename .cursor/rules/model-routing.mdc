@@ -1,0 +1,8 @@
+---
+description: Free fixes first, then hand the Rust compile and lint loop to a small model
+globs: **/*.rs, **/Cargo.toml
+alwaysApply: false
+---
+# Cursor Rule
+
+Read @../../.ai/rules/model-routing.md
