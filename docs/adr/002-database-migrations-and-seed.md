@@ -16,7 +16,7 @@ With sqlx there is no schema DSL to generate migrations from: the migration SQL 
 
 - Migrations are reversible SQL pairs (`<timestamp>_<name>.up.sql` / `.down.sql`) in the database package, scaffolded with `make migrations name=<name>` and embedded into the `migrate` binary at compile time.
 - **Committed migrations are append-only.** sqlx checksums every applied migration and refuses to run when a committed file changes; mistakes are fixed with a new migration.
-- AI assistants may draft new, uncommitted migrations but never change committed ones or apply migrations. A pre-tool hook enforces this for Claude Code and Cursor.
+- AI assistants may draft new, uncommitted migrations but never change committed ones or apply migrations. A Claude Code pre-tool hook enforces this.
 - `make migrate` (the `migrate` binary) applies migrations, then creates or updates the `readonly` role: it may connect, has `default_transaction_read_only` and a statement timeout, and gets `SELECT` only on tables registered in the schema registry (optionally excluding sensitive columns).
 - The API runtime reads and writes data only; it never runs migrations. Deployments run `migrate` as a one-off step before rolling out new code.
 

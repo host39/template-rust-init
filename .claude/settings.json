@@ -70,7 +70,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.ai/hooks/deny-migration-edits.py"
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/deny-migration-edits.py"
           }
         ]
       }
