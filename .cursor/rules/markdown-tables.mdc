@@ -1,0 +1,8 @@
+---
+description: Compact Markdown tables (short | --- | separators, no column padding)
+globs: **/*.md
+alwaysApply: false
+---
+# Cursor Rule
+
+Read @../../.ai/rules/markdown-tables.md

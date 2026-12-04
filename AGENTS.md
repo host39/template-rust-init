@@ -87,6 +87,7 @@ Use skills when adding domains, API routes, Bruno tests, or reviewing layer boun
 | `postgres-column-alignment` | Column order in `CREATE TABLE` for row alignment |
 | `structured-logging` | Dotted keys for tracing logs and infrastructure errors |
 | `markdown-title-case` | Title case for Markdown headings |
+| `markdown-tables` | Compact Markdown tables: `\| --- \|` separators, no column padding |
 | `document-titles` | `RustInit \| <Action>` via `PageTitle` |
 | `shared-css-styles` | Shared Tailwind classes in `main.css`, not TS exports |
 | `parallel-db-reads` | Parallel SELECTs outside transactions, bounded by the pool |

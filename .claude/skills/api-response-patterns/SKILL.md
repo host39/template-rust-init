@@ -19,6 +19,24 @@ The contract crate is the source of truth: Rust DTOs in `packages/contracts/src/
 - Errors never appear on `2xx` responses. Services fail with `DomainError`; `HttpError` maps it to a status and the error body.
 - When absence is valid, return `200` with `{ "data": null }`, not `404`. Use `404` only when the requested id does not exist.
 
+## Endpoint Type Decision Tree
+
+```mermaid
+flowchart TD
+  start[New endpoint] --> method{HTTP method / intent}
+  method -->|GET collection| list[List envelope]
+  method -->|GET single / composite| details[Details envelope]
+  method -->|POST / PATCH / PUT command| action[Action envelope]
+  method -->|DELETE| delete[204, empty body]
+  method -->|Health / infra| health[Health: flat shape]
+  list --> listShape["items + total"]
+  details --> nullable{Valid absence?}
+  nullable -->|yes| detailsNull["data: T | null"]
+  nullable -->|no| detailsShape["data: T"]
+```
+
+A composite details response (several named parts for one screen) is still a details envelope: `{ data: { widget, owners, ... } }`, never several fields at the root.
+
 ## Success Envelopes
 
 | Type | HTTP | Body | Rust | Zod |
