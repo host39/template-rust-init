@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Pre-tool hook for Claude Code and Cursor: keep committed migrations immutable.
+"""Claude Code PreToolUse hook: keep committed migrations immutable.
 
-Policy (see .ai/rules/no-migration-edits.md):
+Policy (see .claude/rules/no-migration-edits.md):
 
 - Files under packages/database/migrations/ that exist in the last commit are read-only for AI
   assistants: no edits, renames, or deletes. sqlx checksums applied migrations, so changing one
@@ -12,8 +12,7 @@ Policy (see .ai/rules/no-migration-edits.md):
 - Shell commands that name the migrations folder are blocked; use the Read/Glob tools to inspect
   it and the Write/Edit tools for new files.
 
-Claude Code: reads the PreToolUse payload on stdin; exit 2 blocks and stderr goes back to Claude.
-Cursor: prints {"permission": "allow" | "deny", ...} on stdout and exits 2 on deny.
+Reads the PreToolUse payload on stdin; exit 2 blocks and stderr goes back to Claude.
 """
 
 from __future__ import annotations
@@ -48,12 +47,11 @@ APPLY_PATTERNS = (
     re.compile(r"\bsqlx\s+database\s+(?:drop|reset)\b"),
 )
 
-CLAUDE_FILE_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
-CURSOR_FILE_TOOLS = {"Write", "Delete", "StrReplace", "Edit", "MultiEdit"}
+FILE_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
 
 
 def project_root() -> str:
-    root = os.environ.get("CLAUDE_PROJECT_DIR") or os.environ.get("CURSOR_PROJECT_DIR")
+    root = os.environ.get("CLAUDE_PROJECT_DIR")
     if root:
         return root
     return os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -117,12 +115,12 @@ def parse_tool_input(raw: object) -> dict:
     return {}
 
 
-def handle_claude(data: dict, root: str) -> None:
+def handle(data: dict, root: str) -> None:
     tool_name = data.get("tool_name", "")
     tool_input = parse_tool_input(data.get("tool_input"))
 
     message = None
-    if tool_name in CLAUDE_FILE_TOOLS:
+    if tool_name in FILE_TOOLS:
         path = tool_input.get("file_path") or tool_input.get("notebook_path") or ""
         message = file_denial(path, root)
     elif tool_name == "Bash":
@@ -134,31 +132,6 @@ def handle_claude(data: dict, root: str) -> None:
     sys.exit(0)
 
 
-def cursor_reply(message: str | None) -> None:
-    if message:
-        json.dump(
-            {"permission": "deny", "user_message": message, "agent_message": message},
-            sys.stdout,
-        )
-        sys.exit(2)
-    json.dump({"permission": "allow"}, sys.stdout)
-    sys.exit(0)
-
-
-def handle_cursor(data: dict, root: str) -> None:
-    if data.get("hook_event_name") == "beforeShellExecution":
-        cursor_reply(shell_denial(data.get("command", "")))
-
-    tool_name = data.get("tool_name", "")
-    tool_input = parse_tool_input(data.get("tool_input"))
-    if tool_name in CURSOR_FILE_TOOLS:
-        path = tool_input.get("path") or tool_input.get("file_path") or ""
-        cursor_reply(file_denial(path, root))
-    if tool_name == "Shell":
-        cursor_reply(shell_denial(tool_input.get("command", "")))
-    cursor_reply(None)
-
-
 def main() -> None:
     try:
         data = json.load(sys.stdin)
@@ -167,10 +140,7 @@ def main() -> None:
     if not isinstance(data, dict):
         sys.exit(0)
 
-    root = project_root()
-    if data.get("hook_event_name") == "PreToolUse":
-        handle_claude(data, root)
-    handle_cursor(data, root)
+    handle(data, project_root())
 
 
 if __name__ == "__main__":
