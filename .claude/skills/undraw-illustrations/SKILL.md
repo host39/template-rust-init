@@ -18,7 +18,7 @@ Source illustrations from [unDraw](https://undraw.co/illustrations), apply brand
 ## `apps/web` Conventions (Fixed)
 
 | Item | Path / value |
-|------|----------------|
+| --- | --- |
 | Asset folder | `apps/web/src/assets/images/` |
 | Layout shell | `apps/web/src/components/Layout/CenteredPage.tsx` |
 | Import alias | `@web/assets/images/<name>.svg` |

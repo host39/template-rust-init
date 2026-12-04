@@ -44,6 +44,25 @@ Match the existing numbered folders (`00 Health`, `01 Errors`, ...):
 
 Bruno injects `res` as the main response in `assert`, `script:post-response`, and `tests`. **Never declare `const res`** in scripts that call `bru.sendRequest`; use `listRes`, `createRes`, and so on.
 
+```javascript
+// Wrong: shadows Bruno's reserved res
+const res = await bru.sendRequest({ method: "GET", url: listUrl });
+
+// Correct
+const listRes = await bru.sendRequest({ method: "GET", url: listUrl });
+```
+
+Reading `res.body.data.id` in `script:post-response` is correct: that is Bruno's response object, not a local variable.
+
+## Prefer Sequential Setup Requests Over Pre-Request Chains
+
+When a test needs earlier HTTP steps (create a widget, then update it), add **named setup `.bru` files** that run earlier in the folder (`seq` order) and store state with `bru.setVar` in `script:post-response`. Keep the request under test thin: method, body, and `assert`.
+
+- Prefer this over long `bru.sendRequest` chains in `script:pre-request`: failures point at the step that broke, and there is no URL coupling inside scripts.
+- `bru.runRequest("Request Name")` is fine for reusing an existing named request inside a script, but sequential setup files come first.
+- Never mutate shared seed data that other folders rely on. Create an isolated fixture in a setup request instead.
+- A single prefetch (for example reading the current version for an optimistic-concurrency `PATCH`) may stay in `script:pre-request`.
+
 ## Shared Scripts
 
 Put helpers under `apps/api/tests/bruno/lib/` and require them from the collection root (`require("./lib/<name>/index.cjs")`). Do not use `../lib/...`; the Bruno CLI blocks paths that escape the collection.

@@ -5,7 +5,7 @@
 Use these keywords with `pnpm exec undraw-cli list "<keyword>" --json`. Pick the result whose `title` best matches the UI scenario.
 
 | Scenario | Search keywords | Preferred filename | Existing asset |
-|----------|----------------|-------------------|----------------|
+| --- | --- | --- | --- |
 | 404 / not found | `page not found`, `404` | `page-not-found.svg` | Yes (`404.svg`) |
 | Server / 5xx error | `server down`, `server error` | `server-down.svg` | No |
 | Network / load failure | `connection lost`, `no signal`, `offline` | `connection-lost.svg` | No |
@@ -41,7 +41,7 @@ Replace unDraw's default accent `#6c63ff` with the brand hex. Also replace any s
 ### What NOT to Replace
 
 | Color | Role |
-|-------|------|
+| --- | --- |
 | `#3f3d56`, `#2f2e41`, `#090814` | Dark structural shapes, outlines |
 | `#f2f2f2`, `#e6e6e6`, `#e4e4e4`, `#ccc`, `#cacaca` | Backgrounds, neutrals |
 | `#ffb8b8`, `#ffb9b9`, `#9e616a` | Skin tones |
@@ -95,7 +95,7 @@ Example: `https://undraw.oswaldlabs.com/3b82f6/page-not-found.svg`
 ## Apps/web Paths
 
 | Item | Path |
-|------|------|
+| --- | --- |
 | Illustrations | `apps/web/src/assets/images/` |
 | Layout shell | `apps/web/src/components/Layout/CenteredPage.tsx` |
 | Generic error | `apps/web/src/components/Error/ErrorView.tsx` |
@@ -142,7 +142,7 @@ Recolor any matches. Also spot-check that existing files use `#3b82f6` (or the r
 ### Current Illustration Inventory
 
 | File | Used by |
-|------|---------|
+| --- | --- |
 | `404.svg` | `routes/not-found/page.tsx` |
 | `generic_error.svg` | `components/Error/ErrorView.tsx` |
 | `loading.svg` | `components/Suspense/DefaultLoading.tsx` |
