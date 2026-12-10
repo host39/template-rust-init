@@ -75,6 +75,10 @@ make dev-web        # web only on :4000
 | `make check` | format + lint + type-check + test + boundaries |
 | `make ci` | Same checks without writes, plus contract drift |
 | `make build` | Release binaries + production web bundle |
+| `make desktop` | Linux desktop app (`.deb`, AppImage) into `packages/native/target/release/bundle/` (needs WebKitGTK) |
+| `make apk` | Android debug APK (needs the Android SDK, the NDK in `NDK_HOME`, and Java 21) |
+| `make native-check` | rustfmt, Clippy, and tests of the Tauri apps and `packages/native` |
+| `make dev-desktop` | Web dev server (:4000) plus the desktop app around it |
 | `make clean` | Wipe build output, dependencies, and the database volume |
 
 After `make update` or `make update-latest`, run `make check` to catch breaking changes.
@@ -97,7 +101,9 @@ This copies everything (excluding `target`, `node_modules`, `.git`, and build ou
 - `rustinit-` crate names -> `my-app-` and `rustinit_` crate paths -> `my_app_`
 - `rustinit` database and package name -> `my_app`
 - `RustInit` display name -> the `--title` value
+- `app.rustinit` Tauri identifier -> `app.myapp` (letters and digits only, as Android requires)
 
+Pass `--no-native` for an API and web only project: it leaves out `apps/desktop`, `apps/apk`, `apps/ios`, `packages/native`, `native.mk`, and the `native.yml` workflow (run `make install` afterwards to refresh `pnpm-lock.yaml`).
 Pass `--skip-git-init` to keep your own git setup.
 
 ---
@@ -107,7 +113,11 @@ Pass `--skip-git-init` to keep your own git setup.
 | Path | Package | Responsibility |
 | --- | --- | --- |
 | `apps/api` | `rustinit-api` | axum HTTP adapter; composition root, OpenAPI routes, server and Lambda entrypoints |
-| `apps/web` | `@rustinit/web` | Rsbuild + React Router SPA (minimal placeholder) |
+| `apps/web` | `@rustinit/web` | Rsbuild + React Router SPA (minimal placeholder); the UI every Tauri app loads |
+| `apps/desktop` | `rustinit-desktop` + `@rustinit/desktop` | Tauri 2 shell for Linux, Windows, macOS ([README](./apps/desktop/README.md)) |
+| `apps/apk` | `rustinit-apk` + `@rustinit/apk` | Tauri 2 shell for Android ([README](./apps/apk/README.md)) |
+| `apps/ios` | `rustinit-ios` + `@rustinit/ios` | Tauri 2 shell for iOS, builds only on macOS ([README](./apps/ios/README.md)) |
+| `packages/native` | `rustinit-native` | Shared Rust for the Tauri shells; root of their own Cargo workspace ([README](./packages/native/README.md)) |
 | `packages/core` | `rustinit-core` | Domain entities, services, ports, shared errors and types |
 | `packages/database` | `rustinit-database` | Postgres pool, env, migrations, seed, sqlx repositories |
 | `packages/middleware` | `rustinit-middleware` | CORS, auth, error handler, request id, request logger |

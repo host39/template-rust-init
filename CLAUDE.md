@@ -16,6 +16,8 @@ Run these yourself from the repo root to verify work:
 | `make check` | format + lint + type-check + test + boundaries |
 | `make test-db` | Tests marked `#[ignore]` that need Postgres |
 | `make test-bruno` | Bruno API tests (needs Postgres; starts the API when it is not running) |
+| `make native-check` | rustfmt, Clippy, tests of the Tauri apps and `packages/native` (needs WebKitGTK; `apps/desktop/README.md`) |
+| `make desktop` / `make apk` | Build the Linux `.deb` and AppImage / the Android debug APK |
 
 Run `make check` before considering work done. If a check needs infrastructure that is not running (Postgres for `test-db` / `test-bruno`), say so instead of skipping it silently.
 
@@ -36,7 +38,11 @@ After bumping `@biomejs/biome` in the catalog, run `pnpm biome migrate --write` 
 | Path | Role |
 | --- | --- |
 | `apps/api` | axum HTTP adapter: composition root (`helpers/bootstrap.rs`), OpenAPI routes, `server` and `lambda` binaries |
-| `apps/web` | Rsbuild + React Router SPA |
+| `apps/web` | Rsbuild + React Router SPA; the UI every Tauri app loads |
+| `apps/desktop` | Tauri 2 shell for Linux, Windows, macOS: config, capabilities, icons, and `src/` at the folder root (no `src-tauri`) |
+| `apps/apk` | Tauri 2 shell for Android; `tauri android init` writes `gen/android` on the first `make apk` |
+| `apps/ios` | Tauri 2 shell for iOS (builds only on macOS; CI checks that it compiles) |
+| `packages/native` | Shared Rust for the Tauri shells (commands, setup); root of their own Cargo workspace, checked with `make native-check` |
 | `packages/core` | Domain entities, services, repository traits (ports), `DomainError` |
 | `packages/database` | Postgres pool, env parsing, sqlx migrations, seed, repository implementations, `migrate` and `seed` binaries |
 | `packages/contracts` | Shared DTOs: Rust structs (source of truth, OpenAPI schemas) + generated TS types + Zod schemas |
@@ -51,6 +57,7 @@ After bumping `@biomejs/biome` in the catalog, run `pnpm biome migrate --write` 
 - Wire services in the composition root (`ApiContext::create` / `create_app`), store them in `AppState`, and never construct repositories in handlers.
 - Contracts are for the API and the web app; core does not depend on contracts. After changing a contract struct, run `make contracts` and update the Zod schema in `packages/contracts/ts/index.ts` (it must `satisfies` the generated type).
 - `apps/web` only imports `@rustinit/contracts` and talks to the API over HTTP.
+- `apps/` holds only runnable apps, one folder per platform; shared code lives in `packages/`, and packages never depend on apps (`make boundaries`). Tauri shells keep their files at the folder root: no `src-tauri`.
 - Log with `tracing` macros and dotted keys; no `println!` / `eprintln!` / `dbg!` (Clippy denies them) and no `console.*` outside `apps/web/src/logging.ts` (Biome denies it).
 - TypeScript uses alias imports only (no `./` or `../`); Rust uses `crate::` paths (no `super::` outside test modules).
 - Committed migrations are immutable and only the developer applies migrations (see `no-migration-edits`).

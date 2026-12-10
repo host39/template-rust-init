@@ -1,4 +1,7 @@
 packages:
+  - apps/apk
+  - apps/desktop
+  - apps/ios
   - apps/web
   - packages/contracts
 

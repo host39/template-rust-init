@@ -29,6 +29,12 @@ help:
 	@echo "  check          format + lint + type-check + test + boundaries"
 	@echo "  ci             check without writes, plus contract drift"
 	@echo "  build          Release API binaries + production web bundle"
+	@if [ -f native.mk ]; then \
+		echo "  desktop        Build the Linux desktop app (.deb, AppImage) into packages/native/target"; \
+		echo "  apk            Build the Android debug APK (needs the Android SDK and NDK, apps/apk/README.md)"; \
+		echo "  native-check   rustfmt, clippy, and tests of the Tauri apps (needs WebKitGTK)"; \
+		echo "  dev-desktop    Run the desktop app against the web dev server (:4000)"; \
+	fi
 	@echo "  clean          Wipe build output, dependencies, and the database volume"
 
 install:
@@ -121,3 +127,6 @@ clean:
 	cargo clean
 	find . -name node_modules -type d -prune -exec rm -rf {} +
 	find . \( -name dist -o -name out -o -name .run \) -type d -prune -exec rm -rf {} +
+
+# Desktop and mobile apps (optional).
+-include native.mk
