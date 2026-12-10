@@ -1,4 +1,4 @@
-# Android
+# RustInit: Android
 
 The Tauri 2 app for Android: the `apps/web` build in a system web view, with the shared commands and setup from [packages/native](../../packages/native/README.md).
 

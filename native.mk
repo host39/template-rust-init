@@ -1,4 +1,4 @@
-# The Tauri apps (`apps/desktop`, `apps/apk`, `apps/ios`) and `packages/native` are their own
+# The Tauri apps (`apps/dap`, `apps/apk`, `apps/ios`) and `packages/native` are their own
 # Cargo workspace (`packages/native/README.md`): the root targets never build them, since they need
 # WebKitGTK, the Android NDK, or Xcode. `scripts/create-project.mjs --no-native` removes this file.
 
@@ -8,7 +8,7 @@ NATIVE := packages/native
 
 desktop:
 	pnpm --filter @rustinit/web build
-	pnpm --filter @rustinit/desktop tauri build
+	pnpm --filter @rustinit/dap tauri build
 
 # `tauri android init` writes the Android Studio project to `apps/apk/gen/android` the first time;
 # commit it once you change it (permissions, Kotlin plugins, signing).
@@ -27,4 +27,4 @@ dev-desktop:
 	$(MAKE) --no-print-directory -j 2 dev-web desktop-window
 
 desktop-window:
-	pnpm --filter @rustinit/desktop tauri dev
+	pnpm --filter @rustinit/dap tauri dev
