@@ -17,7 +17,7 @@
  *        rustinit-    -> <project-name>-      (Cargo package names)
  *        rustinit_    -> <project_name>_      (Rust crate identifiers)
  *        rustinit     -> <project_name>       (database name, root package name)
- *   3. With --no-native, leaves out the Tauri apps (apps/desktop, apps/apk, apps/ios,
+ *   3. With --no-native, leaves out the Tauri apps (apps/dap, apps/apk, apps/ios,
  *      packages/native, native.mk, and their workflow) for API and web only projects.
  *   4. Optionally initializes a fresh git repository.
  */
@@ -33,7 +33,7 @@ const EXCLUDED_DIRS = new Set(["node_modules", ".git", "target", "dist", "out", 
 
 // The Tauri apps, left out with --no-native.
 const NATIVE_PATHS = [
-  "apps/desktop",
+  "apps/dap",
   "apps/apk",
   "apps/ios",
   "packages/native",

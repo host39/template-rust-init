@@ -1,4 +1,4 @@
-# Desktop
+# RustInit: Desktop
 
 The Tauri 2 app for Linux, Windows, and macOS: the `apps/web` build in a system web view. Shared commands and setup come from [packages/native](../../packages/native/README.md).
 

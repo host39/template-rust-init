@@ -16,7 +16,7 @@ Run these yourself from the repo root to verify work:
 | `make check` | format + lint + type-check + test + boundaries |
 | `make test-db` | Tests marked `#[ignore]` that need Postgres |
 | `make test-bruno` | Bruno API tests (needs Postgres; starts the API when it is not running) |
-| `make native-check` | rustfmt, Clippy, tests of the Tauri apps and `packages/native` (needs WebKitGTK; `apps/desktop/README.md`) |
+| `make native-check` | rustfmt, Clippy, tests of the Tauri apps and `packages/native` (needs WebKitGTK; `apps/dap/README.md`) |
 | `make desktop` / `make apk` | Build the Linux `.deb` and AppImage / the Android debug APK |
 
 Run `make check` before considering work done. If a check needs infrastructure that is not running (Postgres for `test-db` / `test-bruno`), say so instead of skipping it silently.
@@ -39,7 +39,7 @@ After bumping `@biomejs/biome` in the catalog, run `pnpm biome migrate --write` 
 | --- | --- |
 | `apps/api` | axum HTTP adapter: composition root (`helpers/bootstrap.rs`), OpenAPI routes, `server` and `lambda` binaries |
 | `apps/web` | Rsbuild + React Router SPA; the UI every Tauri app loads |
-| `apps/desktop` | Tauri 2 shell for Linux, Windows, macOS: config, capabilities, icons, and `src/` at the folder root (no `src-tauri`) |
+| `apps/dap` | Tauri 2 shell for Linux, Windows, macOS: config, capabilities, icons, and `src/` at the folder root (no `src-tauri`) |
 | `apps/apk` | Tauri 2 shell for Android; `tauri android init` writes `gen/android` on the first `make apk` |
 | `apps/ios` | Tauri 2 shell for iOS (builds only on macOS; CI checks that it compiles) |
 | `packages/native` | Shared Rust for the Tauri shells (commands, setup); root of their own Cargo workspace, checked with `make native-check` |

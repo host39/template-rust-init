@@ -103,7 +103,7 @@ This copies everything (excluding `target`, `node_modules`, `.git`, and build ou
 - `RustInit` display name -> the `--title` value
 - `app.rustinit` Tauri identifier -> `app.myapp` (letters and digits only, as Android requires)
 
-Pass `--no-native` for an API and web only project: it leaves out `apps/desktop`, `apps/apk`, `apps/ios`, `packages/native`, `native.mk`, and the `native.yml` workflow (run `make install` afterwards to refresh `pnpm-lock.yaml`).
+Pass `--no-native` for an API and web only project: it leaves out `apps/dap`, `apps/apk`, `apps/ios`, `packages/native`, `native.mk`, and the `native.yml` workflow (run `make install` afterwards to refresh `pnpm-lock.yaml`).
 Pass `--skip-git-init` to keep your own git setup.
 
 ---
@@ -114,7 +114,7 @@ Pass `--skip-git-init` to keep your own git setup.
 | --- | --- | --- |
 | `apps/api` | `rustinit-api` | axum HTTP adapter; composition root, OpenAPI routes, server and Lambda entrypoints |
 | `apps/web` | `@rustinit/web` | Rsbuild + React Router SPA (minimal placeholder); the UI every Tauri app loads |
-| `apps/desktop` | `rustinit-desktop` + `@rustinit/desktop` | Tauri 2 shell for Linux, Windows, macOS ([README](./apps/desktop/README.md)) |
+| `apps/dap` | `rustinit-dap` + `@rustinit/dap` | Tauri 2 shell for Linux, Windows, macOS ([README](./apps/dap/README.md)) |
 | `apps/apk` | `rustinit-apk` + `@rustinit/apk` | Tauri 2 shell for Android ([README](./apps/apk/README.md)) |
 | `apps/ios` | `rustinit-ios` + `@rustinit/ios` | Tauri 2 shell for iOS, builds only on macOS ([README](./apps/ios/README.md)) |
 | `packages/native` | `rustinit-native` | Shared Rust for the Tauri shells; root of their own Cargo workspace ([README](./packages/native/README.md)) |
