@@ -3,7 +3,7 @@
  * Bootstrap a new project from this template.
  *
  * Usage:
- *   node scripts/create-project.mjs <target-dir> --name <project-name> [--scope <@scope>] [--title <Display Name>] [--skip-git-init]
+ *   node scripts/create-project.mjs <target-dir> --name <project-name> [--scope <@scope>] [--title <Display Name>] [--no-native] [--skip-git-init]
  *
  * Example:
  *   node scripts/create-project.mjs ../my-app --name my-app --title "My App"
@@ -11,16 +11,19 @@
  * What it does:
  *   1. Copies the template to <target-dir> (excluding target, node_modules, .git, build output).
  *   2. Rewrites token names across file contents:
+ *        app.rustinit -> app.<name>           (Tauri app identifier, letters and digits only)
  *        @rustinit/   -> @<scope>/            (npm workspace scope)
  *        RustInit     -> <title>              (display name; defaults to the project name)
  *        rustinit-    -> <project-name>-      (Cargo package names)
  *        rustinit_    -> <project_name>_      (Rust crate identifiers)
  *        rustinit     -> <project_name>       (database name, root package name)
- *   3. Optionally initializes a fresh git repository.
+ *   3. With --no-native, leaves out the Tauri apps (apps/desktop, apps/apk, apps/ios,
+ *      packages/native, native.mk, and their workflow) for API and web only projects.
+ *   4. Optionally initializes a fresh git repository.
  */
 
 import { execFileSync } from "node:child_process";
-import { cp, readdir, readFile, stat, writeFile } from "node:fs/promises";
+import { cp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -28,9 +31,19 @@ const TEMPLATE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 const EXCLUDED_DIRS = new Set(["node_modules", ".git", "target", "dist", "out", ".run"]);
 
+// The Tauri apps, left out with --no-native.
+const NATIVE_PATHS = [
+  "apps/desktop",
+  "apps/apk",
+  "apps/ios",
+  "packages/native",
+  "native.mk",
+  ".github/workflows/native.yml",
+];
+
 // File extensions / names whose contents we rewrite tokens in.
 const TEXT_FILE_PATTERN =
-  /\.(m?[jt]sx?|json|md|mdc|ya?ml|sql|css|html|bru|env|sample|example|rs|toml|lock|sh|py)$/i;
+  /\.(m?[jt]sx?|json|md|mdc|ya?ml|sql|css|html|bru|env|sample|example|rs|toml|lock|sh|py|mk)$/i;
 const TEXT_FILE_NAMES = new Set([
   ".gitignore",
   ".nvmrc",
@@ -48,7 +61,7 @@ function parseArgs(argv) {
     const arg = argv[i];
     if (arg.startsWith("--")) {
       const key = arg.slice(2);
-      if (key === "skip-git-init") {
+      if (key === "skip-git-init" || key === "no-native") {
         flags[key] = true;
       } else {
         flags[key] = argv[++i];
@@ -123,7 +136,7 @@ async function main() {
 
   if (!target || !projectName) {
     console.error(
-      "Usage: node scripts/create-project.mjs <target-dir> --name <project-name> [--scope <@scope>] [--title <Display Name>] [--skip-git-init]"
+      "Usage: node scripts/create-project.mjs <target-dir> --name <project-name> [--scope <@scope>] [--title <Display Name>] [--no-native] [--skip-git-init]"
     );
     process.exit(1);
   }
@@ -155,6 +168,7 @@ async function main() {
   console.log(`  crate prefix: ${slug}- (${snake}_)`);
   console.log(`  db name:      ${snake}`);
   console.log(`  title:        ${title}`);
+  console.log(`  identifier:   app.${snake.replaceAll("_", "")}`);
 
   await cp(TEMPLATE_ROOT, targetPath, {
     recursive: true,
@@ -169,8 +183,21 @@ async function main() {
     },
   });
 
+  if (flags["no-native"]) {
+    for (const rel of NATIVE_PATHS) {
+      await rm(join(targetPath, rel), { recursive: true, force: true });
+    }
+    const workspace = join(targetPath, "pnpm-workspace.yaml");
+    const packages = await readFile(workspace, "utf8");
+    await writeFile(workspace, packages.replace(/^ {2}- apps\/(apk|desktop|ios)\n/gm, ""));
+    console.log("Left out the desktop and mobile apps (--no-native).");
+  }
+
+  // Tauri identifiers and Android package names allow letters, digits, and dots only.
+  const identifier = `app.${snake.replaceAll("_", "")}`;
   const rewritten = await rewriteTokens(targetPath, (text) =>
     text
+      .replaceAll("app.rustinit", identifier)
       .replaceAll("@rustinit/", `${scope}/`)
       .replaceAll("RustInit", title)
       .replaceAll("rustinit-", `${slug}-`)
