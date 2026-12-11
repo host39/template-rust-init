@@ -19,10 +19,12 @@
  *        rustinit     -> <project_name>       (database name, root package name)
  *   3. With --no-native, leaves out the Tauri apps (apps/dap, apps/apk, apps/ios,
  *      packages/native, native.mk, and their workflow) for API and web only projects.
- *   4. Optionally initializes a fresh git repository.
+ *   4. Formats the Rust code again (`cargo fmt`), since new crate names reorder imports.
+ *   5. Optionally initializes a fresh git repository.
  */
 
 import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { cp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -189,7 +191,7 @@ async function main() {
     }
     const workspace = join(targetPath, "pnpm-workspace.yaml");
     const packages = await readFile(workspace, "utf8");
-    await writeFile(workspace, packages.replace(/^ {2}- apps\/(apk|desktop|ios)\n/gm, ""));
+    await writeFile(workspace, packages.replace(/^ {2}- apps\/(apk|dap|ios)\n/gm, ""));
     console.log("Left out the desktop and mobile apps (--no-native).");
   }
 
@@ -205,6 +207,23 @@ async function main() {
       .replaceAll("rustinit", snake)
   );
   console.log(`Rewrote tokens in ${rewritten} file(s).`);
+
+  // New crate names change the order of `use` lines, so rustfmt sorts them again.
+  const manifests = ["Cargo.toml", "packages/native/Cargo.toml"].filter((manifest) =>
+    existsSync(join(targetPath, manifest))
+  );
+  for (const manifest of manifests) {
+    try {
+      execFileSync("cargo", ["fmt", "--all", "--manifest-path", manifest], {
+        cwd: targetPath,
+        stdio: "ignore",
+      });
+    } catch {
+      console.warn(
+        `Could not run cargo fmt on ${manifest}; run \`make format\` before \`make lint\`.`
+      );
+    }
+  }
 
   if (!flags["skip-git-init"]) {
     try {

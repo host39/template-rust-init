@@ -44,7 +44,7 @@ import { CenteredPage } from "@web/components/Layout/CenteredPage";
 
 ```
 ### Reused (no download)
-- 404.svg → not-found/page.tsx (existing asset)
+- page-not-found.svg → not-found/page.tsx (existing asset)
 ```
 
 Or if a new file was needed:
@@ -106,12 +106,12 @@ If a shared `empty.svg` is sufficient, skip the download:
 
 ## 3. Repo Audit: Recolor Stale SVG
 
-**Scenario:** Mode B audit finds `generic_error.svg` still contains `#6c63ff`.
+**Scenario:** Mode B audit finds `generic-error.svg` still contains `#6c63ff`.
 
 **Detect:**
 
 ```bash
-grep '#6c63ff' apps/web/src/assets/images/generic_error.svg
+grep '#6c63ff' apps/web/src/assets/images/generic-error.svg
 ```
 
 **Fix:** Replace `#6c63ff` → `#3b82f6` in the file (accent only; leave `#3f3d56` etc. untouched).
@@ -120,14 +120,14 @@ Alternatively re-download:
 
 ```bash
 pnpm exec undraw-cli download warning --color "#3b82f6" --json --out /tmp
-mv /tmp/warning.svg apps/web/src/assets/images/generic_error.svg
+mv /tmp/warning.svg apps/web/src/assets/images/generic-error.svg
 ```
 
 **Report entry:**
 
 ```
 ### Recolored
-- generic_error.svg: #6c63ff → #3b82f6
+- generic-error.svg: #6c63ff → #3b82f6
 ```
 
 ---

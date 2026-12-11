@@ -12,7 +12,10 @@ async fn main() -> ExitCode {
         Ok(context) => context,
         Err(error) => {
             // The logger may not be installed yet, so this is the one place that writes to stderr.
-            #[allow(clippy::print_stderr)]
+            #[expect(
+                clippy::print_stderr,
+                reason = "the logger is not installed yet, so stderr is the only output"
+            )]
             {
                 eprintln!("api.server.start.failed {error}");
             }
