@@ -13,7 +13,10 @@ use rustinit_database::{DbConfig, Env, ReadonlyConfig};
 async fn main() -> ExitCode {
     let env = Env::load();
     if let Err(error) = start(&env) {
-        #[allow(clippy::print_stderr)]
+        #[expect(
+            clippy::print_stderr,
+            reason = "the logger is not installed yet, so stderr is the only output"
+        )]
         {
             eprintln!("database.migrate.start.failed {error}");
         }

@@ -43,6 +43,7 @@ unsafe_code = "forbid"
 
 [workspace.lints.clippy]
 all = { level = "warn", priority = -1 }
+allow_attributes = "deny"
 cognitive_complexity = "warn"
 dbg_macro = "deny"
 print_stderr = "deny"

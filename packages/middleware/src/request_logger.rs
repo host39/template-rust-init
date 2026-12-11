@@ -8,7 +8,7 @@ use axum::response::Response;
 
 use crate::request_id;
 
-#[allow(
+#[expect(
     clippy::cognitive_complexity,
     reason = "each tracing macro expands into several branches; the match itself is flat"
 )]

@@ -10,7 +10,7 @@ type RouteConfig = {
   element: ComponentType;
 };
 
-export const routes: RouteConfig[] = [
+const routes: RouteConfig[] = [
   {
     path: path.home,
     element: Home,

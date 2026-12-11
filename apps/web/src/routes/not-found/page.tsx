@@ -1,4 +1,4 @@
-import notFoundIllustration from "@web/assets/images/404.svg";
+import notFoundIllustration from "@web/assets/images/page-not-found.svg";
 import Button from "@web/components/Button/Button";
 import { CenteredPage } from "@web/components/Layout/CenteredPage";
 import { PageTitle } from "@web/components/Layout/PageTitle";

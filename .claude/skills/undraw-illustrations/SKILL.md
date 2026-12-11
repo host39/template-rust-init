@@ -22,7 +22,7 @@ Source illustrations from [unDraw](https://undraw.co/illustrations), apply brand
 | Asset folder | `apps/web/src/assets/images/` |
 | Layout shell | `apps/web/src/components/Layout/CenteredPage.tsx` |
 | Import alias | `@web/assets/images/<name>.svg` |
-| File naming | kebab-case, scenario-based (`page-not-found.svg`); existing files may use legacy names (`404.svg`, `generic_error.svg`) |
+| File naming | kebab-case, scenario-based (`page-not-found.svg`) |
 | Default brand accent | `#3b82f6` (Tailwind `blue-500`, matches `Button` and loading dots) |
 | Rendering | `<img src={importedUrl}>`: colors must be baked into the SVG |
 
@@ -124,7 +124,6 @@ Common wiring patterns:
 - Generic error: `apps/web/src/components/Error/ErrorView.tsx` (hardcoded illustration today; add optional prop if needed)
 - Error boundary: `apps/web/src/components/Error/ErrorBoundary.tsx` → `ErrorView`
 - Loading: `apps/web/src/components/Suspense/DefaultLoading.tsx`
-- Route error page: `apps/web/src/routes/error/page.tsx`
 
 ### Step 6: Recolor Existing SVGs
 

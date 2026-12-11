@@ -6,10 +6,10 @@ Use these keywords with `pnpm exec undraw-cli list "<keyword>" --json`. Pick the
 
 | Scenario | Search keywords | Preferred filename | Existing asset |
 | --- | --- | --- | --- |
-| 404 / not found | `page not found`, `404` | `page-not-found.svg` | Yes (`404.svg`) |
+| 404 / not found | `page not found`, `404` | `page-not-found.svg` | Yes |
 | Server / 5xx error | `server down`, `server error` | `server-down.svg` | No |
 | Network / load failure | `connection lost`, `no signal`, `offline` | `connection-lost.svg` | No |
-| Generic warning / app error | `warning`, `alert`, `something went wrong` | `generic-error.svg` | Yes (`generic_error.svg`) |
+| Generic warning / app error | `warning`, `alert`, `something went wrong` | `generic-error.svg` | Yes |
 | Loading / in progress | `loading`, `progress` | `loading.svg` | Yes |
 | Empty list / no data | `empty`, `void`, `no data`, `nothing here` | `empty.svg` | No |
 | No items of a type | feature-specific (e.g. `credit card`) | `<feature>-empty.svg` | No |
@@ -19,7 +19,7 @@ Use these keywords with `pnpm exec undraw-cli list "<keyword>" --json`. Pick the
 | Unauthorized / access denied | `access denied`, `unauthorized` | `access-denied.svg` | No |
 | Search no results | `no results`, `search` | `no-results.svg` | No |
 
-When a scenario-specific file already exists, **reuse it** across pages rather than downloading duplicates. Legacy filenames (`404.svg`, `generic_error.svg`) may remain until a deliberate rename pass.
+When a scenario-specific file already exists, **reuse it** across pages rather than downloading duplicates.
 
 ## Filename Rules
 
@@ -101,7 +101,6 @@ Example: `https://undraw.oswaldlabs.com/3b82f6/page-not-found.svg`
 | Generic error | `apps/web/src/components/Error/ErrorView.tsx` |
 | Error boundary | `apps/web/src/components/Error/ErrorBoundary.tsx` |
 | Global 404 | `apps/web/src/routes/not-found/page.tsx` |
-| Route error page | `apps/web/src/routes/error/page.tsx` |
 | Loading | `apps/web/src/components/Suspense/DefaultLoading.tsx` |
 | Type declarations | `apps/web/src/env.d.ts` (`*.svg` → URL string) |
 
@@ -117,9 +116,8 @@ Walk these files when running Mode B (repo scope):
 
 ### Error / Status Components
 
-- [ ] `apps/web/src/routes/not-found/page.tsx`: `404.svg`
-- [ ] `apps/web/src/routes/error/page.tsx`: uses `ErrorView` (inherits `generic_error.svg`)
-- [ ] `apps/web/src/components/Error/ErrorView.tsx`: `generic_error.svg`
+- [ ] `apps/web/src/routes/not-found/page.tsx`: `page-not-found.svg`
+- [ ] `apps/web/src/components/Error/ErrorView.tsx`: `generic-error.svg`
 - [ ] `apps/web/src/components/Error/ErrorBoundary.tsx`: delegates to `ErrorView`
 - [ ] `apps/web/src/components/Suspense/DefaultLoading.tsx`: `loading.svg`
 
@@ -143,6 +141,6 @@ Recolor any matches. Also spot-check that existing files use `#3b82f6` (or the r
 
 | File | Used by |
 | --- | --- |
-| `404.svg` | `routes/not-found/page.tsx` |
-| `generic_error.svg` | `components/Error/ErrorView.tsx` |
+| `page-not-found.svg` | `routes/not-found/page.tsx` |
+| `generic-error.svg` | `components/Error/ErrorView.tsx` |
 | `loading.svg` | `components/Suspense/DefaultLoading.tsx` |
