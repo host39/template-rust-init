@@ -1,8 +1,9 @@
 //! Port for verifying inbound auth tokens.
 //!
-//! This template ships without an authentication provider. When a project needs auth, implement
-//! this trait (for example against Auth0, Cognito, or a custom JWT issuer) in an adapter crate and
-//! pass it to `create_app` in `apps/api`.
+//! This template ships without an authentication provider. A project that needs sign-in, sessions,
+//! or roles uses rsauth instead of this port (`docs/adr/005-authentication-with-rsauth.md`): its
+//! router and guard replace the `auth` middleware. The port stays for projects without auth or
+//! behind a gateway that already checks tokens.
 
 use async_trait::async_trait;
 
