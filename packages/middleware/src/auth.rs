@@ -2,6 +2,9 @@
 //!
 //! Wire it with `axum::middleware::from_fn_with_state(verifier, auth)`. Paths in [`PUBLIC_PATHS`]
 //! skip verification; every other request must pass the verifier or gets a `401`.
+//!
+//! Projects that need real authentication use rsauth's router and guard in place of this module,
+//! with one adapter here for the caller and error mapping (`docs/adr/005-authentication-with-rsauth.md`).
 
 use std::sync::Arc;
 

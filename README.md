@@ -120,7 +120,7 @@ Pass `--skip-git-init` to keep your own git setup.
 | `packages/native` | `rustinit-native` | Shared Rust for the Tauri shells; root of their own Cargo workspace ([README](./packages/native/README.md)) |
 | `packages/core` | `rustinit-core` | Domain entities, services, ports, shared errors and types |
 | `packages/database` | `rustinit-database` | Postgres pool, env, migrations, seed, sqlx repositories |
-| `packages/middleware` | `rustinit-middleware` | CORS, auth, error handler, request id, request logger |
+| `packages/middleware` | `rustinit-middleware` | CORS, auth guard (real authentication: rsauth, [ADR-005](./docs/adr/005-authentication-with-rsauth.md)), error handler, request id, request logger |
 | `packages/logger` | `rustinit-logger` | tracing subscriber (readable locally, JSON elsewhere) |
 | `packages/contracts` | `rustinit-contracts` + `@rustinit/contracts` | Shared DTOs: OpenAPI schemas, TypeScript bindings, Zod schemas |
 
@@ -138,6 +138,7 @@ See [docs/env.md](./docs/env.md) for the full reference. `make setup` copies `ap
 - **Rust backend stack**: [docs/adr/003-rust-backend-stack.md](./docs/adr/003-rust-backend-stack.md)
 - **Contracts shared with the web app**: [docs/adr/004-contracts-and-type-sharing.md](./docs/adr/004-contracts-and-type-sharing.md)
 - **Migrations and seed**: [docs/adr/002-database-migrations-and-seed.md](./docs/adr/002-database-migrations-and-seed.md)
+- **Authentication**: [docs/adr/005-authentication-with-rsauth.md](./docs/adr/005-authentication-with-rsauth.md) (use rsauth, never hand-rolled auth)
 - **Environment variables**: [docs/env.md](./docs/env.md)
 - **OpenAPI / Swagger**: [docs/openapi.md](./docs/openapi.md)
 - **Deployment**: [container](./docs/deployment-container.md) or [AWS Lambda](./docs/deployment-lambda.md)

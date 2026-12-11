@@ -46,7 +46,7 @@ After bumping `@biomejs/biome` in the catalog, run `pnpm biome migrate --write` 
 | `packages/core` | Domain entities, services, repository traits (ports), `DomainError` |
 | `packages/database` | Postgres pool, env parsing, sqlx migrations, seed, repository implementations, `migrate` and `seed` binaries |
 | `packages/contracts` | Shared DTOs: Rust structs (source of truth, OpenAPI schemas) + generated TS types + Zod schemas |
-| `packages/middleware` | CORS, auth guard, error handler, request id, request logger, `JsonBody` extractor |
+| `packages/middleware` | CORS, auth guard (real authentication comes from rsauth: [ADR-005](./docs/adr/005-authentication-with-rsauth.md)), error handler, request id, request logger, `JsonBody` extractor |
 | `packages/logger` | tracing subscriber setup |
 
 ## Non-Negotiables
@@ -69,6 +69,7 @@ After bumping `@biomejs/biome` in the catalog, run `pnpm biome migrate --write` 
 - Rust stack decisions: [docs/adr/003-rust-backend-stack.md](./docs/adr/003-rust-backend-stack.md)
 - Contracts and TypeScript bindings: [docs/adr/004-contracts-and-type-sharing.md](./docs/adr/004-contracts-and-type-sharing.md)
 - Migrations and seed: [docs/adr/002-database-migrations-and-seed.md](./docs/adr/002-database-migrations-and-seed.md)
+- Authentication with rsauth: [docs/adr/005-authentication-with-rsauth.md](./docs/adr/005-authentication-with-rsauth.md)
 - Environment variables: [docs/env.md](./docs/env.md)
 - Dependency boundaries: [boundaries.config.mjs](./boundaries.config.mjs)
 
@@ -99,3 +100,4 @@ Use skills when adding domains, API routes, Bruno tests, or reviewing layer boun
 | `shared-css-styles` | Shared Tailwind classes in `main.css`, not TS exports |
 | `parallel-db-reads` | Parallel SELECTs outside transactions, bounded by the pool |
 | `model-routing` | Free fixes first, the Rust compile and lint loop on a small model, Cargo habits that avoid rebuilds |
+| `rsauth` | Sign-in, sessions, and roles come from rsauth; no auth code from scratch |
